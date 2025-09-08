@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SignSpeak - Empowering Voices Through Vision</title>
+
+  <!-- ฟอนต์จาก Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- ย้าย CSS ทั้งหมดมาไว้ในไฟล์เดียว -->
+  <style>
+    /* ======== ฟอนต์และโครงสร้างพื้นฐาน ======== */
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Sarabun', sans-serif;
+      margin: 0;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
+      color: #1a1a1a;
+      animation: fadeInBody 1.5s ease-in;
+    }
+
+    /* ======== ส่วนหัว ======== */
+    header {
+      background: linear-gradient(135deg, #e217d8 0%, #009ffd 100%);
+      color: white;
+      text-align: center;
+      padding: 6rem 2rem 5rem;
+      animation: slideFadeIn 1.5s ease;
+    }
+    header h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      animation: fadeDown 1s ease-in-out;
+    }
+    header p {
+      font-size: 1.75rem;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeUp 1.2s ease-in-out;
+    }
+
+    /* ======== เมนูนำทาง ======== */
+    nav {
+      background-color: #ffffffee;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(2, 2, 2, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      animation: slideInDown 0.8s ease-in-out;
+    }
+    nav a {
+      color: #2a2a72;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 0.5rem 0;
+      transition: all 0.3s ease;
+    }
+    nav a:hover {
+      border-bottom: 3px solid #2a2a72;
+      transform: scale(1.05);
+    }
+
+    /* ======== คอนเทนต์หลัก ======== */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 4rem 2rem;
+    }
+
+    /* ======== หน้าเนื้อหาทั่วไป ======== */
+    .page {
+      display: none;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .page.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      animation: fadeIn 1s ease-in-out;
+    }
+    h2 {
+      font-size: 2.5rem;
+      color: #2a2a72;
+      border-left: 8px solid #009ffd;
+      padding-left: 1rem;
+      margin-top: 3rem;
+      animation: fadeInLeft 0.8s ease-in-out;
+    }
+    ul, ol {
+      padding-left: 2rem;
+      line-height: 2rem;
+      font-size: 1.25rem;
+      animation: fadeIn 1s ease;
+    }
+
+    /* ======== กล่องข้อความเด่น ======== */
+    .highlight {
+      background: #ffffff;
+      padding: 2rem;
+      border-left: 10px solid #009ffd;
+      font-size: 1.4rem;
+      font-style: italic;
+      margin: 2rem 0;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      animation: pulse 2s infinite;
+    }
+
+    /* ======== ส่วนท้าย ======== */
+    footer {
+      background: #2a2a72;
+      color: white;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-size: 1.2rem;
+      margin-top: 5rem;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    /* ======== ตารางอุปกรณ์ ======== */
+    .table-wrapper {
+      overflow-x: auto;
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .device-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.1rem;
+    }
+
+    .device-table thead {
+      background-color: #009ffd;
+      color: #fff;
+    }
+
+    .device-table th, .device-table td {
+      border: 1px solid #ccc;
+      padding: 0.8rem;
+      text-align: center;
+    }
+
+    .device-table tbody tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    .device-table tbody tr:hover {
+      background-color: #e0f7ff;
+      transition: background 0.3s;
+    }
+
+    .table-note {
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      background: #fefefe;
+      padding: 1rem;
+      border-left: 10px solid #f2c200;
+      color: #444;
+      display: flex;
+      align-items: center;
+    }
+
+    .highlight-box {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      background: #f2c200;
+      margin-right: 0.8rem;
+    }
+
+    /* ======== แอนิเมชัน ======== */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInBody {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideInDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes slideFadeIn {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(0, 159, 253, 0.3); }
+      50% { box-shadow: 0 0 25px rgba(0, 159, 253, 0.6); }
+    }
+  </style>
+
+  <!-- สำหรับ model-viewer -->
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <title>NovaGen</title>
+  <meta name="description" content="คำอธิบายสั้นๆ ว่าเว็บนี้เกี่ยวกับอะไร">
+</head>
+<body>
+
+  <!-- ส่วนหัวของเว็บ -->
+  <header>
+    <h1>SignSpeak</h1>
+    <p>เทคโนโลยีที่เปลี่ยนมือเป็นเสียง เติมเต็มการสื่อสารให้ทุกชีวิตมีเสียง</p>
+  </header>
+
+  <!-- เมนูนำทางแบบ sticky -->
+  <nav>
+    <a href="#" onclick="showPage('home')">หน้าแรก</a>
+    <a href="#" onclick="showPage('principle')">หลักการทำงาน</a>
+    <a href="#" onclick="showPage('components')">อุปกรณ์</a>
+    <a href="#" onclick="showPage('usage')">วิธีการใช้งาน</a>
+    <a href="#" onclick="showPage('benefits')">ประโยชน์</a>
+    <a href="#" onclick="showPage('future')">อนาคต</a>
+    <a href="#" onclick="showPage('model3d')">ภาพ 3D อุปกรณ์</a>
+  </nav>
+
+  <!-- เนื้อหาแต่ละหน้า -->
+  <div class="container">
+
+    <!-- หน้า: หน้าแรก -->
+    <section id="home" class="page active">
+      <h2>แนวคิดและวัตถุประสงค์</h2>
+      <p>SignSpeak คือโครงการที่ออกแบบมาเพื่อแก้ปัญหาการสื่อสารของผู้พิการทางการได้ยินและการพูด...</p>
+      <div class="highlight">
+        "เสียงที่แท้จริง... ไม่ได้อยู่ที่ปาก แต่อยู่ที่ ใจที่อยากสื่อสาร"
+      </div>
+    </section>
+
+    <!-- หน้า: หลักการทำงาน -->
+    <section id="principle" class="page">
+      <h2>หลักการทำงาน</h2>
+      <p>SignSpeak ทำงานโดยใช้กล้อง Pi Camera ที่ตรวจจับมือของผู้ใช้งาน...</p>
+    </section>
+
+    <!-- หน้า: รายการอุปกรณ์ -->
+    <section id="components" class="page">
+      <h2>รายการของที่ต้องซื้อ</h2>
+      <div class="table-wrapper">
+        <table class="device-table">
+          <thead>
+            <tr>
+              <th>ลำดับ</th>
+              <th>รายการ</th>
+              <th>ประเภท</th>
+              <th>หมายเหตุ</th>
+              <th>ราคาประมาณ (บาท)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Raspberry Pi 4 (4GB)</td>
+              <td>บอร์ดหลัก</td>
+              <td>รัน Python/MediaPipe</td>
+              <td>2,000–2,500</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>MicroSD Card (32GB)</td>
+              <td>หน่วยความจำ</td>
+              <td>ติดตั้งระบบ</td>
+              <td>250–400</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>กล้อง USB / Pi Camera V2</td>
+              <td>ตรวจจับมือ</td>
+              <td>กล้องต่อกับ Pi</td>
+              <td>300–800</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>ลำโพง 3.5mm หรือ USB</td>
+              <td>แสดงเสียงพูด</td>
+              <td>เสียงผ่าน Pi ได้เลย</td>
+              <td>200–500</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Power Bank 5V 2A+</td>
+              <td>จ่ายไฟ</td>
+              <td>ใช้แทนหม้อแปลง</td>
+              <td>300–500</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>กล่องใส่บอร์ด</td>
+              <td>ปกป้องอุปกรณ์</td>
+              <td>พกพาได้</td>
+              <td>50–200</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>(เสริม) จอ OLED / LCD</td>
+              <td>แสดงข้อความ</td>
+              <td>I2C interface</td>
+              <td>150–300</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-note">
+          <span class="highlight-box"></span> รวมงบประมาณ: ประมาณ <strong>3,500–4,500 บาท</strong> (ขึ้นกับอุปกรณ์เสริม)
+        </div>
+      </div>
+    </section>
+
+    <!-- หน้า: วิธีการใช้งาน -->
+    <section id="usage" class="page">
+      <h2>วิธีการใช้งานอุปกรณ์</h2>
+      <ol>
+        <li>เปิดสวิตช์หรือเชื่อมต่อ Power Bank เข้ากับ Raspberry Pi</li>
+        <li>รอระบบบูทอัตโนมัติ (ประมาณ 10 วินาที)</li>
+        <li>กล้องจะเริ่มตรวจจับมือโดยอัตโนมัติผ่าน MediaPipe</li>
+        <li>ทำภาษามือในรูปแบบที่ระบบรองรับ (เช่น ✋ = “สวัสดีครับ”)</li>
+        <li>ข้อความจะแสดงผลบนหน้าจอ OLED และเสียงจะออกทางลำโพง</li>
+        <li>หากต้องการเปลี่ยนคำ ให้หยุดนิ่งชั่วครู่แล้วเปลี่ยนท่าทางมือใหม่</li>
+        <li>ปิดเครื่องโดยถอดสาย Power Bank ออกเมื่อไม่ใช้งาน</li>
+      </ol>
+    </section>
+
+    <!-- หน้า: ประโยชน์ -->
+    <section id="benefits" class="page">
+      <h2>ประโยชน์</h2>
+      <ul>
+        <li>ช่วยให้ผู้พิการสามารถสื่อสารกับบุคคลทั่วไปได้อย่างอิสระ</li>
+        <li>ลดการพึ่งพาล่ามภาษามือหรือบุคคลที่สาม</li>
+        <li>เสริมสร้างความมั่นใจให้ผู้ใช้งานในการเข้าสังคม</li>
+        <li>ช่วยให้เข้าถึงบริการสาธารณะ เช่น การแพทย์ การขนส่ง หรือสถานที่ราชการได้ง่ายขึ้น</li>
+        <li>ช่วยให้คนทั่วไปเข้าใจและเห็นถึงศักยภาพของผู้พิการ</li>
+      </ul>
+    </section>
+
+    <section id="future" class="page">
+      <h2>การพัฒนาในอนาคต</h2>
+      <p>เป้าหมายในระยะยาวของเราคือการเพิ่มความสามารถของระบบให้สามารถแปลภาษามือได้ทั้งประโยค...</p>
+    </section>
+    
+    <section id="model3d" class="page">
+     <h2>ภาพ 3D ของอุปกรณ์</h2>
+     <p>คุณสามารถดูและหมุนอุปกรณ์ต้นแบบของโปรเจกต์ SignSpeak ได้จากภาพด้านล่างนี้:</p>
+     <model-viewer src="/imge/Smooth Snaget-Kup (2).glb" alt="โมเดลอุปกรณ์ SignSpeak" auto-rotate camera-controls ar shadow-intensity="1" style="width: 100%; height: 500px; background-color: #fff; border-radius: 1rem;">
+     </model-viewer>
+     <p style="margin-top: 1rem; font-style: italic;">* หมุน/ซูมโมเดลด้วยเมาส์ หรือใช้นิ้วเลื่อนหากใช้มือถือ</p>
+    </section>
+  </div>
+
+  <!-- ส่วนท้ายของเว็บ -->
+  <footer>
+    &copy; 2025 SignSpeak - Empowering the Silent to Speak
+  </footer>
+
+  <!-- สคริปต์สำหรับเปลี่ยนหน้า -->
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
